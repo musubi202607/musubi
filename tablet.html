@@ -16,7 +16,7 @@ BBQ追加注文
 
 <link
   rel="stylesheet"
-  href="css/style.css"
+  href="css/tabletstyle.css"
 >
 
 <meta
@@ -36,100 +36,58 @@ BBQ追加注文
 
 <link
   rel="apple-touch-icon"
-  href="icon.png">
+  href="icon.png"
+>
+
+<link
+  rel="manifest"
+  href="tablet-manifest.json"
+>
+
+<script src="js/config.js"></script>
+<script src="js/bbq-tablet.js"></script>
 
 </head>
 
 <body>
 
-<header>
+<!--=================================
+固定ヘッダー
+==================================-->
 
-  <div class="container header-inner">
+<header class="tablet-header">
 
-    <div>
+  <button
+    class="back-button"
+    onclick="location.href='tablet.html'"
+  >
 
-      <h1>
+    ← メニューへ戻る
 
-        BBQ追加注文
+  </button>
 
-      </h1>
+  <div
+    id="cartSummary"
+    class="cart-summary"
+  >
 
-      <p>
-
-        追加注文専用
-
-      </p>
-
-    </div>
+    カート 0点 ／ ¥0
 
   </div>
 
 </header>
 
-<div class="tablet-layout container">
+<!--=================================
+メイン
+==================================-->
 
-  <!-- =========================
-       受付一覧
-  ========================= -->
+<main class="tablet-main">
 
-  <section class="panel">
+  <!--==============================
+  フード
+  ==============================-->
 
-    <h2>
-
-      受付一覧
-
-    </h2>
-
-    <div id="reservationList"></div>
-
-  </section>
-
-  <!-- =========================
-       現在受付中
-  ========================= -->
-
-  <section class="panel">
-
-    <h2>
-
-      ご利用中
-
-    </h2>
-
-    <div
-      id="currentReservation"
-      class="current-reservation"
-    >
-
-      <div class="empty-state">
-
-        <h3>
-
-          お客様を選択してください
-
-        </h3>
-
-        <p>
-
-          受付一覧から選択すると
-          追加注文できます。
-
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- =========================
-       商品
-  ========================= -->
-
-  <section
-    id="productArea"
-    class="panel"
-  >
+  <section class="product-section">
 
     <h2>
 
@@ -139,10 +97,18 @@ BBQ追加注文
 
     <div
       id="optionGrid"
-      class="product-grid"
+      class="tablet-product-grid"
     ></div>
 
-    <h2 style="margin-top:30px;">
+  </section>
+
+  <!--==============================
+  ドリンク
+  ==============================-->
+
+  <section class="product-section">
+
+    <h2>
 
       ドリンク
 
@@ -150,54 +116,69 @@ BBQ追加注文
 
     <div
       id="drinkGrid"
-      class="product-grid"
+      class="tablet-product-grid"
     ></div>
 
   </section>
+    <!--=================================
+  固定フッター
+  ==================================-->
 
-</div>
+  <footer class="tablet-footer">
 
-<!-- =========================
-     カート
-========================= -->
+    <!-- カート一覧 -->
 
-<div class="cart-footer">
-
-  <div id="cartArea"></div>
-
-  <div class="cart-buttons">
-
-    <button
-
-      class="btn btn-clear"
-
-      onclick="clearCart()"
-
+    <div
+      id="cartArea"
+      class="tablet-cart-area"
     >
 
-      やり直す
+      <div class="empty-cart">
 
-    </button>
+        商品が選択されていません
 
-    <button
+      </div>
 
-      class="btn btn-order"
+    </div>
 
-      onclick="sendBbqOptionOrder()"
+    <!-- 合計表示 -->
 
+    <div
+      id="cartTotal"
+      class="tablet-cart-total"
     >
 
-      追加注文する
+      合計　¥0
 
-    </button>
+    </div>
 
-  </div>
+    <!-- ボタン -->
 
-</div>
+    <div class="tablet-cart-buttons">
 
-<script src="js/config.js"></script>
+      <button
+        class="btn btn-clear"
+        onclick="clearCart()"
+      >
 
-<script src="js/bbq-tablet.js"></script>
+        やり直す
+
+      </button>
+
+      <button
+        class="btn btn-order"
+        onclick="sendBbqOptionOrder()"
+      >
+
+        追加注文する
+
+      </button>
+
+    </div>
+
+  </footer>
+
+</main>
 
 </body>
 
