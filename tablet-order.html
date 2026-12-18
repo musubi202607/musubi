@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<title>
+
+BBQ追加注文
+
+</title>
+
+<link
+    rel="stylesheet"
+    href="css/tabletstyle.css"
+>
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+>
+
+<meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+>
+
+<meta
+    name="apple-mobile-web-app-title"
+    content="BBQ"
+>
+
+<link
+    rel="apple-touch-icon"
+    href="icon.png"
+>
+
+<script src="js/config.js"></script>
+
+<script src="js/tablet.js" defer></script>
+
+</head>
+
+<body>
+
+<!--==============================
+ヘッダー
+===============================-->
+
+<header class="tablet-header">
+
+    <button
+        class="back-button"
+        onclick="location.href='tablet.html'"
+    >
+
+        ← メニューへ戻る
+
+    </button>
+
+    <div
+        id="cartSummary"
+        class="cart-summary"
+    >
+
+        カート 0点 ／ ¥0
+
+    </div>
+
+</header>
+
+<!--==============================
+メイン
+===============================-->
+
+<main class="tablet-main">
+
+    <!--==========================
+    予約一覧
+    ===========================-->
+
+    <section class="reservation-section">
+
+        <h2>
+
+            ご利用中のお客様
+
+        </h2>
+
+        <div
+            id="reservationList"
+            class="reservation-grid"
+        >
+
+        </div>
+
+    </section>
+
+    <!--==========================
+    フード
+    ===========================-->
+
+    <section class="product-section">
+
+        <h2>
+
+            フード
+
+        </h2>
+
+        <div
+            id="optionGrid"
+            class="tablet-product-grid"
+        >
+
+        </div>
+
+    </section>
+
+    <!--==========================
+    ドリンク
+    ===========================-->
+
+    <section class="product-section">
+
+        <h2>
+
+            ドリンク
+
+        </h2>
+
+        <div
+            id="drinkGrid"
+            class="tablet-product-grid"
+        >
+
+        </div>
+
+    </section>
+
+</main>
+
+<!--==============================
+固定フッター
+===============================-->
+
+<footer class="tablet-footer">
+
+    <div
+        id="cartArea"
+        class="tablet-cart-area"
+    >
+
+    </div>
+
+    <div
+        id="cartTotal"
+        class="tablet-cart-total"
+    >
+
+        合計 ¥0
+
+    </div>
+
+    <div class="tablet-cart-buttons">
+
+        <button
+            class="btn btn-clear"
+            onclick="clearCart()"
+        >
+
+            やり直す
+
+        </button>
+
+        <button
+            class="btn btn-order"
+            onclick="sendBbqOptionOrder()"
+        >
+
+            追加注文
+
+        </button>
+
+    </div>
+
+</footer>
+
+</body>
+
+</html>
