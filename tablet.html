@@ -16,41 +16,51 @@
 
 </title>
 
+
 <link
     rel="stylesheet"
     href="css/tabletstyle.css"
 >
+
 
 <link
     rel="manifest"
     href="tablet-manifest.json"
 >
 
+
 <meta
     name="apple-mobile-web-app-capable"
     content="yes"
 >
+
 
 <meta
     name="apple-mobile-web-app-status-bar-style"
     content="default"
 >
 
+
 <meta
     name="apple-mobile-web-app-title"
     content="TABLET"
 >
+
 
 <link
     rel="apple-touch-icon"
     href="icon.png"
 >
 
+
 </head>
+
 
 <body>
 
+
 <header class="tablet-menu-header">
+
 
     <h1>
 
@@ -58,12 +68,19 @@
 
     </h1>
 
+
 </header>
+
+
 
 <main class="tablet-menu">
 
+
+
+    <!-- 店舗注文 -->
+
     <a
-        href="tablet-order-onigiri.html"
+        href="tablet-order-onigiri.html?from=tablet"
         class="tablet-menu-btn"
     >
 
@@ -73,16 +90,23 @@
 
         </span>
 
+
         <span>
 
             店舗注文受付
 
         </span>
 
+
     </a>
 
+
+
+
+    <!-- BBQ受付 -->
+
     <a
-        href="staff-bbq.html"
+        href="staff-bbq.html?from=tablet"
         class="tablet-menu-btn"
     >
 
@@ -92,16 +116,23 @@
 
         </span>
 
+
         <span>
 
             BBQ受付
 
         </span>
 
+
     </a>
 
+
+
+
+    <!-- BBQ追加注文 -->
+
     <a
-        href="tablet-order.html"
+        href="tablet-order.html?from=tablet"
         class="tablet-menu-btn"
     >
 
@@ -111,13 +142,20 @@
 
         </span>
 
+
         <span>
 
             BBQ追加注文
 
         </span>
 
+
     </a>
+
+
+
+
+    <!-- 売上取消 -->
 
     <a
         href="sales-cancel.html?from=tablet"
@@ -130,16 +168,23 @@
 
         </span>
 
+
         <span>
 
             売上取消
 
         </span>
 
+
     </a>
 
+
+
+
+    <!-- 本日の予約 -->
+
     <a
-        href="staff-reservations.html"
+        href="staff-reservations.html?from=tablet"
         class="tablet-menu-btn"
     >
 
@@ -149,16 +194,23 @@
 
         </span>
 
+
         <span>
 
             本日の予約
 
         </span>
 
+
     </a>
 
+
+
+
+    <!-- 売上確認 -->
+
     <a
-        href="admin-sales.html"
+        href="admin-sales.html?from=tablet"
         class="tablet-menu-btn"
     >
 
@@ -168,17 +220,26 @@
 
         </span>
 
+
         <span>
 
             売上確認
 
         </span>
 
+
     </a>
+
+
 
 </main>
 
+
+
+
+
 <script>
+
 
 if(
     "serviceWorker" in navigator
@@ -192,8 +253,12 @@ if(
 
 }
 
+
 </script>
 
+
+
 </body>
+
 
 </html>
