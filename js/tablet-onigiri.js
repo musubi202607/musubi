@@ -1,37 +1,43 @@
 //==================================================
-// タブレット 店舗注文
+// タブレット店舗注文
+// tablet-onigiri.js
 //==================================================
 
 
-let onigiriCart = [];
+//==================================================
+// 商品データ
+//==================================================
 
 let onigiriProducts = [];
 
 
 //==================================================
-// 初期処理
+// カート
 //==================================================
 
-
-document.addEventListener(
-
-    "DOMContentLoaded",
-
-    async()=>{
+let onigiriCart = [];
 
 
-        await loadOnigiriProducts();
+//==================================================
+// 二重送信防止
+//==================================================
+
+let isSubmitting = false;
 
 
-        renderOnigiriProducts();
+
+//==================================================
+// 初期化
+//==================================================
+
+window.onload = async ()=>{
 
 
-        renderCart();
+    await loadOnigiriProducts();
 
 
-    }
+};
 
-);
 
 
 
@@ -56,80 +62,72 @@ async function loadOnigiriProducts(){
             );
 
 
+
         const data =
 
             await response.json();
 
 
 
-        const list =
-
-    Array.isArray(data)
-
-    ? data
-
-    : (
-
-        data.products ||
-
-        []
-
-    );
-
-
-
         onigiriProducts =
 
+            data
 
-            list.filter(
+            .filter(
 
-                product=>{
-
-
-                    return(
+                item =>
 
 
-                        product.status === "販売中"
+                    item.id &&
 
 
-                        &&
+                    item.status === "販売中"
 
 
-                        product.staff === "○"
+                    &&
 
 
-                        &&
+                    item.staff === "○"
 
 
-                        (
-
-                            product.type === "onigiri"
-
-                            ||
-
-                            product.type === "drink"
-
-                        )
+                    &&
 
 
-                    );
+                    (
+
+                        item.type === "onigiri"
 
 
-                }
+                        ||
+
+
+                        item.type === "drink"
+
+
+                    )
+
 
             )
+
 
             .sort(
 
                 (a,b)=>
 
-                Number(a.sort_order || 9999)
+                    Number(a.sort || 9999)
 
-                -
+                    -
 
-                Number(b.sort_order || 9999)
+                    Number(b.sort || 9999)
 
             );
+
+
+
+        renderProducts();
+
+
+        updateTotal();
 
 
 
@@ -153,11 +151,12 @@ async function loadOnigiriProducts(){
 
 
 
+
 //==================================================
 // 商品表示
 //==================================================
 
-function renderOnigiriProducts(){
+function renderProducts(){
 
 
     const onigiriGrid =
@@ -193,129 +192,164 @@ function renderOnigiriProducts(){
 
 
 
-    onigiriProducts.forEach(product=>{
 
+    const onigiri =
 
-        const qty =
+        onigiriProducts.filter(
 
-            getCartQty(
+            item =>
 
-                product.id
+                item.type === "onigiri"
 
-            );
+        );
 
 
 
-        const html =
+    const drinks =
 
+        onigiriProducts.filter(
 
-        `
+            item =>
 
-        <div class="product-card">
+                item.type === "drink"
 
+        );
 
-            <div class="product-content">
 
 
-                <h3>
 
-                    ${product.name}
 
-                </h3>
+    onigiri.forEach(item=>{
 
 
+        onigiriGrid.innerHTML +=
 
-                <div class="price">
+            createProductCard(item);
 
-                    ¥${
-
-                    Number(product.price)
-
-                    .toLocaleString()
-
-                    }
-
-                </div>
-
-
-
-                <div class="qty-area">
-
-
-                    <button
-
-                        class="qty-btn"
-
-                        onclick="changeQty('${product.id}',-1)"
-
-                    >
-
-                        −
-
-                    </button>
-
-
-
-                    <span
-
-                        id="qty-${product.id}"
-
-                        class="qty-value ${qty===0 ? "qty-zero":""}"
-
-                    >
-
-                        ${qty}
-
-                    </span>
-
-
-
-                    <button
-
-                        class="qty-btn"
-
-                        onclick="changeQty('${product.id}',1)"
-
-                    >
-
-                        ＋
-
-                    </button>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-        `;
-
-
-
-        if(
-
-            product.type === "drink"
-
-        ){
-
-
-            drinkGrid.innerHTML += html;
-
-
-        }else{
-
-
-            onigiriGrid.innerHTML += html;
-
-
-        }
 
 
     });
 
+
+
+
+    drinks.forEach(item=>{
+
+
+        drinkGrid.innerHTML +=
+
+            createProductCard(item);
+
+
+
+    });
+
+
+}
+
+
+
+
+//==================================================
+// 商品カード作成
+//==================================================
+
+function createProductCard(item){
+
+
+    const qty =
+
+        getCartQty(
+
+            item.id
+
+        );
+
+
+
+    return `
+
+
+<div
+
+ class="product-card"
+
+ id="card_${item.id}"
+
+>
+
+
+<div class="product-content">
+
+
+<h3>
+
+${item.name}
+
+</h3>
+
+
+<div class="price">
+
+${Number(item.price).toLocaleString()}円
+
+</div>
+
+
+<div class="qty-area">
+
+
+<button
+
+class="qty-btn"
+
+onclick="changeQty(${item.id},-1)"
+
+>
+
+−
+
+</button>
+
+
+
+<div
+
+class="qty-value ${qty===0 ? "qty-zero":""}"
+
+id="qty_${item.id}"
+
+>
+
+${qty}
+
+</div>
+
+
+
+<button
+
+class="qty-btn"
+
+onclick="changeQty(${item.id},1)"
+
+>
+
+＋
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+`;
 
 }
 //==================================================
@@ -324,49 +358,29 @@ function renderOnigiriProducts(){
 
 function changeQty(
 
-    productId,
+    id,
 
-    change
+    diff
 
 ){
 
 
-    const product =
+    let item =
 
-        onigiriProducts.find(
+        onigiriCart.find(
 
-            item =>
+            x =>
 
-            item.id === productId
-
-        );
-
-
-
-    if(!product){
-
-        return;
-
-    }
-
-
-
-    const index =
-
-        onigiriCart.findIndex(
-
-            item =>
-
-            item.id === productId
+            x.id === id
 
         );
 
 
 
-    if(index === -1){
+    if(!item){
 
 
-        if(change <= 0){
+        if(diff < 0){
 
             return;
 
@@ -374,7 +388,28 @@ function changeQty(
 
 
 
-        onigiriCart.push({
+        const product =
+
+            onigiriProducts.find(
+
+                x =>
+
+                x.id === id
+
+            );
+
+
+
+        if(!product){
+
+            return;
+
+        }
+
+
+
+        item = {
+
 
             id:
 
@@ -393,32 +428,125 @@ function changeQty(
 
             qty:
 
-                change
+                0
 
 
-        });
-
-
-
-    }else{
-
-
-        onigiriCart[index].qty += change;
+        };
 
 
 
-        if(
-
-            onigiriCart[index].qty <= 0
-
-        ){
+        onigiriCart.push(item);
 
 
-            onigiriCart.splice(
+    }
 
-                index,
 
-                1
+
+    item.qty += diff;
+
+
+
+    if(item.qty < 0){
+
+
+        item.qty = 0;
+
+
+    }
+
+
+
+    onigiriCart =
+
+        onigiriCart.filter(
+
+            x =>
+
+            x.qty > 0
+
+        );
+
+
+
+    updateQtyDisplay(id);
+
+
+    updateTotal();
+
+
+}
+
+
+
+
+//==================================================
+// 数量表示更新
+//==================================================
+
+function updateQtyDisplay(
+
+    id
+
+){
+
+
+    const item =
+
+        onigiriCart.find(
+
+            x =>
+
+            x.id === id
+
+        );
+
+
+
+    const qty =
+
+        item
+
+        ? item.qty
+
+        : 0;
+
+
+
+    const qtyElement =
+
+        document.getElementById(
+
+            "qty_" + id
+
+        );
+
+
+
+    if(qtyElement){
+
+
+        qtyElement.textContent =
+
+            qty;
+
+
+
+        if(qty === 0){
+
+
+            qtyElement.classList.add(
+
+                "qty-zero"
+
+            );
+
+
+        }else{
+
+
+            qtyElement.classList.remove(
+
+                "qty-zero"
 
             );
 
@@ -429,88 +557,8 @@ function changeQty(
     }
 
 
-
-    updateProductQty(
-
-        productId
-
-    );
-
-
-    renderCart();
-
-
 }
 
-
-
-//==================================================
-// 商品数量表示更新
-//==================================================
-
-function updateProductQty(
-
-    productId
-
-){
-
-
-    const target =
-
-        document.getElementById(
-
-            "qty-" + productId
-
-        );
-
-
-
-    if(!target){
-
-        return;
-
-    }
-
-
-
-    const qty =
-
-        getCartQty(
-
-            productId
-
-        );
-
-
-
-    target.textContent = qty;
-
-
-
-    if(qty === 0){
-
-
-        target.classList.add(
-
-            "qty-zero"
-
-        );
-
-
-    }else{
-
-
-        target.classList.remove(
-
-            "qty-zero"
-
-        );
-
-
-    }
-
-
-}
 
 
 
@@ -520,7 +568,7 @@ function updateProductQty(
 
 function getCartQty(
 
-    productId
+    id
 
 ){
 
@@ -529,9 +577,9 @@ function getCartQty(
 
         onigiriCart.find(
 
-            item =>
+            x =>
 
-            item.id === productId
+            x.id === id
 
         );
 
@@ -548,32 +596,42 @@ function getCartQty(
 
 
 
+
 //==================================================
-// カート表示
+// 合計更新
 //==================================================
 
-function renderCart(){
+function updateTotal(){
 
 
-    const cartArea =
-
-        document.getElementById(
-
-            "cartArea"
-
-        );
+    let total = 0;
 
 
-    const cartSummary =
-
-        document.getElementById(
-
-            "cartSummary"
-
-        );
+    let count = 0;
 
 
-    const cartTotal =
+
+    onigiriCart.forEach(item=>{
+
+
+        total +=
+
+            item.price *
+
+            item.qty;
+
+
+
+        count +=
+
+            item.qty;
+
+
+    });
+
+
+
+    const totalElement =
 
         document.getElementById(
 
@@ -583,7 +641,76 @@ function renderCart(){
 
 
 
-    if(!cartArea){
+    const summaryElement =
+
+        document.getElementById(
+
+            "cartSummary"
+
+        );
+
+
+
+    if(totalElement){
+
+
+        totalElement.textContent =
+
+
+            "合計 ¥" +
+
+            total.toLocaleString();
+
+
+    }
+
+
+
+    if(summaryElement){
+
+
+        summaryElement.textContent =
+
+
+            "カート " +
+
+            count +
+
+            "点 ／ ¥" +
+
+            total.toLocaleString();
+
+
+    }
+
+
+
+    renderCart();
+
+
+}
+
+
+
+
+//==================================================
+// カート表示
+//==================================================
+
+function renderCart(){
+
+
+    const area =
+
+        document.getElementById(
+
+            "cartArea"
+
+        );
+
+
+
+    if(!area){
 
         return;
 
@@ -591,19 +718,14 @@ function renderCart(){
 
 
 
-    if(
-
-        onigiriCart.length === 0
-
-    ){
+    if(onigiriCart.length === 0){
 
 
-        cartArea.innerHTML =
-
+        area.innerHTML =
 
         `
 
-        <div class="empty-cart">
+        <div>
 
             商品が選択されていません
 
@@ -612,132 +734,68 @@ function renderCart(){
         `;
 
 
-    }else{
-
-
-        cartArea.innerHTML = "";
-
-
-
-        onigiriCart.forEach(item=>{
-
-
-            cartArea.innerHTML +=
-
-
-            `
-
-            <div class="cart-item">
-
-
-                ${item.name}
-
-                ×
-
-                ${item.qty}
-
-
-                ¥
-
-                ${(item.price * item.qty)
-
-                .toLocaleString()}
-
-
-            </div>
-
-            `;
-
-
-        });
+        return;
 
 
     }
 
 
 
-    const count =
-
-
-        onigiriCart.reduce(
-
-            (sum,item)=>
-
-            sum +
-
-            item.qty,
-
-            0
-
-        );
+    let html = "";
 
 
 
-    const total =
+    onigiriCart.forEach(item=>{
 
 
-        onigiriCart.reduce(
-
-            (sum,item)=>
-
-            sum +
-
-            (
-
-                item.price *
-
-                item.qty
-
-            ),
-
-            0
-
-        );
+        html +=
 
 
+        `
 
-    if(cartSummary){
-
-
-        cartSummary.textContent =
+        <div class="cart-item">
 
 
-            "カート "
-
-            +
-
-            count
-
-            +
-
-            "点 ／ ¥"
-
-            +
-
-            total.toLocaleString();
+            ${item.name}
 
 
-    }
+            ×
+
+
+            ${item.qty}
+
+
+           　
+
+            ¥${
+
+                (
+
+                    item.price *
+
+                    item.qty
+
+                )
+
+                .toLocaleString()
+
+            }
+
+
+        </div>
+
+        `;
+
+
+    });
 
 
 
-    if(cartTotal){
-
-
-        cartTotal.textContent =
-
-
-            "合計 ¥"
-
-            +
-
-            total.toLocaleString();
-
-
-    }
+    area.innerHTML = html;
 
 
 }
+
 
 
 
@@ -768,10 +826,10 @@ function clearCart(){
 
 
 
-    renderOnigiriProducts();
+    renderProducts();
 
 
-    renderCart();
+    updateTotal();
 
 
 }
@@ -780,6 +838,23 @@ function clearCart(){
 //==================================================
 
 async function sendOnigiriOrder(){
+
+
+    if(isSubmitting){
+
+
+        console.log(
+
+            "注文処理中"
+
+        );
+
+
+        return;
+
+
+    }
+
 
 
     if(
@@ -803,76 +878,66 @@ async function sendOnigiriOrder(){
 
 
 
-    const total =
+    const items =
 
 
-        onigiriCart.reduce(
+        onigiriCart.map(item=>({
 
-            (sum,item)=>
 
-            sum +
+            productId:
 
-            (
+                item.id,
+
+
+            name:
+
+                item.name,
+
+
+            price:
+
+                item.price,
+
+
+            quantity:
+
+                item.qty,
+
+
+            amount:
 
                 item.price *
 
                 item.qty
 
-            ),
 
-            0
-
-        );
+        }));
 
 
 
-    const orderData = {
+
+
+    const body = {
+
+
+        idempotencyKey:
+
+
+            crypto.randomUUID(),
+
 
 
         items:
 
 
-            onigiriCart.map(item=>({
-
-
-                productId:
-
-                    item.id,
-
-
-                name:
-
-                    item.name,
-
-
-                price:
-
-                    item.price,
-
-
-                quantity:
-
-                    item.qty,
-
-
-                amount:
-
-                    item.price *
-
-                    item.qty
-
-
-            })),
-
-
-        total:
-
-
-            total
-
+            items
 
 
     };
+
+
+
+    isSubmitting = true;
 
 
 
@@ -906,9 +971,10 @@ async function sendOnigiriOrder(){
 
                     body:
 
+
                         JSON.stringify(
 
-                            orderData
+                            body
 
                         )
 
@@ -927,12 +993,53 @@ async function sendOnigiriOrder(){
 
         if(
 
-            !result.success
+            result.duplicate
 
         ){
 
 
-            throw new Error(
+            alert(
+
+                "同じ注文が送信されています"
+
+            );
+
+
+            return;
+
+
+        }
+
+
+
+
+
+        if(
+
+            result.success
+
+        ){
+
+
+
+            alert(
+
+                "注文を登録しました\n注文番号：" +
+
+                result.orderNo
+
+            );
+
+
+
+            resetTabletOrder();
+
+
+
+        }else{
+
+
+            alert(
 
                 result.message ||
 
@@ -945,25 +1052,6 @@ async function sendOnigiriOrder(){
 
 
 
-        alert(
-
-            "注文を登録しました"
-
-        );
-
-
-
-        onigiriCart = [];
-
-
-
-        renderOnigiriProducts();
-
-
-        renderCart();
-
-
-
     }catch(error){
 
 
@@ -973,12 +1061,42 @@ async function sendOnigiriOrder(){
 
         alert(
 
-            "注文登録に失敗しました"
+            "通信エラー"
 
         );
 
 
+
+    }finally{
+
+
+        isSubmitting = false;
+
+
     }
+
+
+}
+
+
+
+
+//==================================================
+// 注文後リセット
+//==================================================
+
+function resetTabletOrder(){
+
+
+    onigiriCart = [];
+
+
+
+    renderProducts();
+
+
+
+    updateTotal();
 
 
 }
