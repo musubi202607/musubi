@@ -1,28 +1,146 @@
 /*==================================================
-タブレット専用CSS
+ tablet専用CSS
+==================================================*/
+
+
+/*==================================================
+ 共通
 ==================================================*/
 
 *{
+
     margin:0;
+
     padding:0;
+
     box-sizing:border-box;
+
 }
+
 
 html,
 body{
+
     width:100%;
-    height:100%;
+
+    min-height:100%;
+
     font-family:
+
         "Yu Gothic",
+
         "Hiragino Sans",
+
         sans-serif;
+
     background:#f5f5f5;
+
     color:#333;
+
 }
 
+
+
+button{
+
+    font-family:inherit;
+
+}
+
+
 /*==================================================
-固定ヘッダー
+ メニュー画面
 ==================================================*/
+
+
+.tablet-menu-header{
+
+    padding:20px;
+
+    text-align:center;
+
+    background:#fff;
+
+    border-bottom:2px solid #ddd;
+
+}
+
+
+.tablet-menu-header h1{
+
+    font-size:32px;
+
+}
+
+
+
+.tablet-menu{
+
+    padding:30px;
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+
+
+.tablet-menu-btn{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:180px;
+
+    background:#fff;
+
+    border-radius:16px;
+
+    border:2px solid #ddd;
+
+    text-decoration:none;
+
+    color:#333;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+}
+
+
+
+.tablet-menu-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+
+.tablet-icon{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+}
+
+
+/*==================================================
+ 注文画面ヘッダー
+==================================================*/
+
 
 .tablet-header{
 
@@ -32,59 +150,69 @@ body{
 
     z-index:1000;
 
-    display:flex;
+    height:80px;
 
-    justify-content:space-between;
+    display:flex;
 
     align-items:center;
 
-    padding:12px 20px;
+    justify-content:space-between;
 
-    background:#ffffff;
+    padding:10px 20px;
+
+    background:#fff;
 
     border-bottom:2px solid #ddd;
 
 }
 
+
+
 .back-button{
 
+    height:55px;
+
+    padding:0 25px;
+
     border:none;
+
+    border-radius:10px;
 
     background:#1976d2;
 
     color:#fff;
 
-    padding:12px 22px;
-
-    border-radius:8px;
-
-    font-size:18px;
+    font-size:22px;
 
     font-weight:bold;
 
-    cursor:pointer;
-
 }
+
+
 
 .cart-summary{
 
-    font-size:20px;
+    font-size:24px;
 
     font-weight:bold;
 
 }
 
+
 /*==================================================
-メイン
+ メイン
 ==================================================*/
+
 
 .tablet-main{
 
     padding:20px;
 
-    padding-bottom:220px;
+    padding-bottom:260px;
 
 }
+
+
 
 .product-section{
 
@@ -92,31 +220,122 @@ body{
 
 }
 
-.product-section h2{
 
-    font-size:26px;
+
+.product-section h2,
+.reservation-section h2{
+
+    font-size:28px;
 
     margin-bottom:15px;
 
 }
+/*==================================================
+ 予約一覧
+==================================================*/
+
+
+.reservation-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(4,1fr);
+
+    gap:15px;
+
+}
+
+
+
+.reservation-card{
+
+    background:#fff;
+
+    border:2px solid #ddd;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    min-height:120px;
+
+}
+
+
+
+.reservation-card.selected{
+
+    border-color:#1976d2;
+
+    background:#e3f2fd;
+
+}
+
+
+
+.reservation-card h3{
+
+    font-size:22px;
+
+    margin-bottom:8px;
+
+}
+
+
+
+.reservation-card p{
+
+    font-size:18px;
+
+    margin-bottom:4px;
+
+}
+
+
+
+.reservation-card button{
+
+    width:100%;
+
+    height:45px;
+
+    margin-top:10px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#1976d2;
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
 
 /*==================================================
-商品4列
+ 商品4列
 ==================================================*/
+
 
 .tablet-product-grid{
 
     display:grid;
 
     grid-template-columns:
+
         repeat(4,1fr);
 
-    gap:16px;
+    gap:15px;
 
 }
-/*==================================================
-商品カード
-==================================================*/
+
+
 
 .product-card{
 
@@ -124,27 +343,15 @@ body{
 
     border:2px solid #ddd;
 
-    border-radius:10px;
+    border-radius:12px;
 
-    padding:14px;
+    padding:15px;
 
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:space-between;
-
-    min-height:170px;
-
-    transition:.2s;
+    min-height:160px;
 
 }
 
-.product-card:hover{
 
-    border-color:#1976d2;
-
-}
 
 .product-content{
 
@@ -152,29 +359,25 @@ body{
 
     flex-direction:column;
 
-    gap:10px;
+    justify-content:space-between;
+
+    height:100%;
 
 }
+
+
 
 .product-content h3{
 
-    font-size:22px;
-
     text-align:center;
 
-    line-height:1.3;
+    font-size:24px;
+
+    min-height:35px;
 
 }
 
-.product-content p{
 
-    font-size:18px;
-
-    color:#666;
-
-    text-align:center;
-
-}
 
 .price{
 
@@ -186,11 +389,15 @@ body{
 
     color:#d32f2f;
 
+    margin:10px 0;
+
 }
 
+
 /*==================================================
-数量
+ 数量変更
 ==================================================*/
+
 
 .qty-area{
 
@@ -200,49 +407,47 @@ body{
 
     align-items:center;
 
-    gap:14px;
-
-    margin-top:12px;
+    gap:15px;
 
 }
+
+
 
 .qty-btn{
 
-    width:52px;
+    width:55px;
 
-    height:52px;
+    height:55px;
 
     border:none;
 
-    border-radius:8px;
+    border-radius:10px;
 
     background:#1976d2;
 
-    color:#fff;
+    color:white;
 
-    font-size:30px;
-
-    cursor:pointer;
-
-}
-
-.qty-btn:active{
-
-    transform:scale(.95);
-
-}
-
-.qty-value{
-
-    min-width:50px;
-
-    text-align:center;
-
-    font-size:28px;
+    font-size:32px;
 
     font-weight:bold;
 
 }
+
+
+
+.qty-value{
+
+    min-width:45px;
+
+    text-align:center;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+}
+
+
 
 .qty-zero{
 
@@ -250,131 +455,131 @@ body{
 
 }
 
+
 /*==================================================
-固定フッター
+ 固定フッター
 ==================================================*/
+
 
 .tablet-footer{
 
     position:fixed;
 
+    bottom:0;
+
     left:0;
 
     right:0;
-
-    bottom:0;
 
     z-index:1000;
 
     background:#fff;
 
-    border-top:2px solid #ddd;
+    border-top:2px solid #ccc;
 
     padding:15px 20px;
 
 }
 
+
+
 .tablet-cart-area{
 
-    max-height:150px;
+    max-height:120px;
 
     overflow-y:auto;
 
-    margin-bottom:12px;
+    margin-bottom:10px;
 
 }
 
-.empty-cart{
 
-    text-align:center;
-
-    color:#777;
-
-    font-size:18px;
-
-}
 
 .tablet-cart-total{
 
     text-align:right;
 
-    font-size:28px;
+    font-size:30px;
 
     font-weight:bold;
 
-    margin-bottom:15px;
+    margin-bottom:12px;
 
 }
+
+
 
 .tablet-cart-buttons{
 
     display:flex;
 
-    gap:15px;
+    gap:20px;
 
 }
 
-.tablet-cart-buttons .btn{
+
+
+.tablet-cart-buttons button{
 
     flex:1;
 
-    height:60px;
-
-    font-size:22px;
-
-    font-weight:bold;
+    height:65px;
 
     border:none;
 
-    border-radius:10px;
+    border-radius:12px;
 
-    cursor:pointer;
+    font-size:26px;
+
+    font-weight:bold;
 
 }
+
+
 
 .btn-clear{
 
-    background:#9e9e9e;
+    background:#757575;
 
     color:#fff;
 
 }
+
+
 
 .btn-order{
 
-    background:#ff6f00;
+    background:#f57c00;
 
     color:#fff;
 
 }
 
-.btn:active{
 
-    transform:scale(.98);
-
-}
 
 /*==================================================
-タブレット最適化
+ タブレット調整
 ==================================================*/
 
-@media (max-width:1024px){
+
+@media(max-width:1024px){
+
 
     .tablet-product-grid{
 
-        grid-template-columns:repeat(4,1fr);
+        grid-template-columns:
 
-        gap:12px;
+            repeat(4,1fr);
 
     }
+
 
     .product-card{
 
-        min-height:150px;
-
-        padding:12px;
+        padding:10px;
 
     }
+
 
     .product-content h3{
 
@@ -382,30 +587,48 @@ body{
 
     }
 
+
     .price{
 
-        font-size:22px;
+        font-size:20px;
 
     }
 
+
     .qty-btn{
 
-        width:46px;
+        width:45px;
 
-        height:46px;
+        height:45px;
 
         font-size:26px;
 
     }
 
+
 }
 
-@media (max-width:768px){
+
+
+@media(max-width:768px){
+
+
+    .tablet-menu{
+
+        grid-template-columns:
+
+            repeat(2,1fr);
+
+    }
+
 
     .tablet-product-grid{
 
-        grid-template-columns:repeat(3,1fr);
+        grid-template-columns:
+
+            repeat(3,1fr);
 
     }
+
 
 }
