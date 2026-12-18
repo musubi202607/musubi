@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<title>
+店舗注文
+</title>
+
+
+<link
+    rel="stylesheet"
+    href="css/tabletstyle.css"
+>
+
+
+<link
+    rel="manifest"
+    href="tablet-manifest.json"
+>
+
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+>
+
+
+<meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+>
+
+
+<script src="js/config.js"></script>
+
+<script src="js/tablet-onigiri.js" defer></script>
+
+
+</head>
+
+
+<body>
+
+
+<!--=================================
+ヘッダー
+==================================-->
+
+<header class="tablet-header">
+
+
+    <button
+        class="back-button"
+        onclick="location.href='tablet.html'"
+    >
+
+        ← メニューへ戻る
+
+    </button>
+
+
+    <div
+        id="cartSummary"
+        class="cart-summary"
+    >
+
+        カート 0点 ／ ¥0
+
+    </div>
+
+
+</header>
+
+
+
+<!--=================================
+メイン
+==================================-->
+
+<main class="tablet-main">
+
+
+    <!--=============================
+    おにぎり
+    ==============================-->
+
+    <section class="product-section">
+
+
+        <h2>
+
+            おにぎり
+
+        </h2>
+
+
+        <div
+            id="onigiriGrid"
+            class="tablet-product-grid"
+        >
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+    <!--=============================
+    ドリンク
+    ==============================-->
+
+    <section class="product-section">
+
+
+        <h2>
+
+            ドリンク
+
+        </h2>
+
+
+        <div
+            id="drinkGrid"
+            class="tablet-product-grid"
+        >
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+
+
+<!--=================================
+固定フッター
+==================================-->
+
+<footer class="tablet-footer">
+
+
+    <div
+        id="cartArea"
+        class="tablet-cart-area"
+    >
+
+
+    </div>
+
+
+
+    <div
+        id="cartTotal"
+        class="tablet-cart-total"
+    >
+
+        合計 ¥0
+
+    </div>
+
+
+
+    <div
+        class="tablet-cart-buttons"
+    >
+
+
+        <button
+
+            class="btn btn-clear"
+
+            onclick="clearCart()"
+
+        >
+
+            やり直す
+
+        </button>
+
+
+
+        <button
+
+            class="btn btn-order"
+
+            onclick="sendOnigiriOrder()"
+
+        >
+
+            注文確定
+
+        </button>
+
+
+
+    </div>
+
+
+</footer>
+
+
+
+</body>
+
+
+</html>
