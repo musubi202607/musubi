@@ -64,9 +64,17 @@ async function loadOnigiriProducts(){
 
         const list =
 
-            data.products ||
+    Array.isArray(data)
 
-            [];
+    ? data
+
+    : (
+
+        data.products ||
+
+        []
+
+    );
 
 
 
