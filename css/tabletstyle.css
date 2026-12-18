@@ -371,7 +371,7 @@ button{
 
     padding:10px;
 
-    height:70px;
+    height:80px;
 
 }
 
@@ -403,13 +403,17 @@ button{
 
     text-align:left;
 
-    font-size:18px;
+    font-size:16px;
 
-    white-space:nowrap;
+    line-height:1.2;
+
+    display:-webkit-box;
+
+    -webkit-box-orient:vertical;
+
+    -webkit-line-clamp:2;
 
     overflow:hidden;
-
-    text-overflow:ellipsis;
 
 }
 
