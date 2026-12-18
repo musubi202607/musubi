@@ -372,30 +372,48 @@ const params =
 new URLSearchParams(location.search);
 
 
-
 const from =
 params.get("from");
-
 
 
 const backBtn =
 document.getElementById("backBtn");
 
 
+if(from==="tablet"){
 
-if(from==="kitchen"){
+    backBtn.href =
+    "tablet.html";
 
+    backBtn.innerHTML =
+    "← タブレットへ戻る";
+
+
+}else if(from==="admin"){
+
+    backBtn.href =
+    "admin.html";
+
+    backBtn.innerHTML =
+    "← 管理画面へ戻る";
+
+
+}else if(from==="kitchen"){
 
     backBtn.href =
     "kitchen-index.html";
 
+    backBtn.innerHTML =
+    "← キッチンメニューへ戻る";
+
 
 }else{
-
 
     backBtn.href =
     "staff.html";
 
+    backBtn.innerHTML =
+    "← 店舗メニューへ戻る";
 
 }
 
