@@ -6,179 +6,193 @@
 <meta charset="UTF-8">
 
 <meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
 >
 
 <title>
-BBQ追加注文
+
+タブレットメニュー
+
 </title>
 
 <link
-  rel="stylesheet"
-  href="css/tabletstyle.css"
->
-
-<meta
-  name="apple-mobile-web-app-capable"
-  content="yes"
->
-
-<meta
-  name="apple-mobile-web-app-status-bar-style"
-  content="black"
->
-
-<meta
-  name="apple-mobile-web-app-title"
-  content="BBQ POS"
+    rel="stylesheet"
+    href="css/tabletstyle.css"
 >
 
 <link
-  rel="apple-touch-icon"
-  href="icon.png"
+    rel="manifest"
+    href="tablet-manifest.json"
+>
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+>
+
+<meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+>
+
+<meta
+    name="apple-mobile-web-app-title"
+    content="TABLET"
 >
 
 <link
-  rel="manifest"
-  href="tablet-manifest.json"
+    rel="apple-touch-icon"
+    href="icon.png"
 >
-
-<script src="js/config.js"></script>
-<script src="js/bbq-tablet.js"></script>
 
 </head>
 
 <body>
 
-<!--=================================
-固定ヘッダー
-==================================-->
+<header class="tablet-menu-header">
 
-<header class="tablet-header">
+    <h1>
 
-  <button
-    class="back-button"
-    onclick="location.href='tablet.html'"
-  >
+        タブレットメニュー
 
-    ← メニューへ戻る
-
-  </button>
-
-  <div
-    id="cartSummary"
-    class="cart-summary"
-  >
-
-    カート 0点 ／ ¥0
-
-  </div>
+    </h1>
 
 </header>
 
-<!--=================================
-メイン
-==================================-->
+<main class="tablet-menu">
 
-<main class="tablet-main">
-
-  <!--==============================
-  フード
-  ==============================-->
-
-  <section class="product-section">
-
-    <h2>
-
-      フード
-
-    </h2>
-
-    <div
-      id="optionGrid"
-      class="tablet-product-grid"
-    ></div>
-
-  </section>
-
-  <!--==============================
-  ドリンク
-  ==============================-->
-
-  <section class="product-section">
-
-    <h2>
-
-      ドリンク
-
-    </h2>
-
-    <div
-      id="drinkGrid"
-      class="tablet-product-grid"
-    ></div>
-
-  </section>
-    <!--=================================
-  固定フッター
-  ==================================-->
-
-  <footer class="tablet-footer">
-
-    <!-- カート一覧 -->
-
-    <div
-      id="cartArea"
-      class="tablet-cart-area"
+    <a
+        href="staff-order.html"
+        class="tablet-menu-btn"
     >
 
-      <div class="empty-cart">
+        <span class="tablet-icon">
 
-        商品が選択されていません
+            🍙
 
-      </div>
+        </span>
 
-    </div>
+        <span>
 
-    <!-- 合計表示 -->
+            店舗注文受付
 
-    <div
-      id="cartTotal"
-      class="tablet-cart-total"
+        </span>
+
+    </a>
+
+    <a
+        href="staff-bbq.html"
+        class="tablet-menu-btn"
     >
 
-      合計　¥0
+        <span class="tablet-icon">
 
-    </div>
+            🔥
 
-    <!-- ボタン -->
+        </span>
 
-    <div class="tablet-cart-buttons">
+        <span>
 
-      <button
-        class="btn btn-clear"
-        onclick="clearCart()"
-      >
+            BBQ受付
 
-        やり直す
+        </span>
 
-      </button>
+    </a>
 
-      <button
-        class="btn btn-order"
-        onclick="sendBbqOptionOrder()"
-      >
+    <a
+        href="tablet-order.html"
+        class="tablet-menu-btn"
+    >
 
-        追加注文する
+        <span class="tablet-icon">
 
-      </button>
+            ➕
 
-    </div>
+        </span>
 
-  </footer>
+        <span>
+
+            BBQ追加注文
+
+        </span>
+
+    </a>
+
+    <a
+        href="sales-cancel.html?from=tablet"
+        class="tablet-menu-btn"
+    >
+
+        <span class="tablet-icon">
+
+            ↩️
+
+        </span>
+
+        <span>
+
+            売上取消
+
+        </span>
+
+    </a>
+
+    <a
+        href="staff-reservations.html"
+        class="tablet-menu-btn"
+    >
+
+        <span class="tablet-icon">
+
+            📋
+
+        </span>
+
+        <span>
+
+            本日の予約
+
+        </span>
+
+    </a>
+
+    <a
+        href="admin-sales.html"
+        class="tablet-menu-btn"
+    >
+
+        <span class="tablet-icon">
+
+            📊
+
+        </span>
+
+        <span>
+
+            売上確認
+
+        </span>
+
+    </a>
 
 </main>
+
+<script>
+
+if(
+    "serviceWorker" in navigator
+){
+
+    navigator.serviceWorker.register(
+
+        "tablet-service-worker.js"
+
+    );
+
+}
+
+</script>
 
 </body>
 
