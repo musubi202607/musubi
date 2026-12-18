@@ -59,11 +59,16 @@ th{
 
 
 <a
-  id="backHome"
+  id="backList"
   class="back-btn"
 >
 ← 一覧へ戻る
 </a>
+
+<script>
+document.getElementById("backList")
+.onclick = () => history.back();
+</script>
 
 
 <div id="reservationInfo" class="card"></div>
