@@ -297,9 +297,57 @@ if(
     "serviceWorker" in navigator
 ){
 
-    navigator.serviceWorker.register(
+    window.addEventListener(
 
-        "tablet-service-worker.js"
+        "load",
+
+        ()=>{
+
+
+            navigator.serviceWorker.register(
+
+                "tablet-service-worker.js"
+
+            )
+
+            .then(
+
+                registration=>{
+
+
+                    console.log(
+
+                        "Service Worker 登録成功",
+
+                        registration
+
+                    );
+
+
+                }
+
+            )
+
+            .catch(
+
+                error=>{
+
+
+                    console.error(
+
+                        "Service Worker 登録失敗",
+
+                        error
+
+                    );
+
+
+                }
+
+            );
+
+
+        }
 
     );
 
