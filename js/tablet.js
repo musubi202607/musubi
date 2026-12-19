@@ -16,6 +16,13 @@ const RESERVATION_KEY =
 
 
 //==================================================
+// タブレット通知
+//==================================================
+
+let lastNotificationOrderNo = "";
+
+
+//==================================================
 // 初期処理
 //==================================================
 
@@ -39,12 +46,167 @@ document.addEventListener(
         renderCart();
 
 
+        startNotificationMonitor();
+
+
     }
 
 );
 
 
+//==================================================
+// 通知監視開始
+//==================================================
 
+function startNotificationMonitor(){
+
+
+    checkTabletNotification();
+
+
+    setInterval(
+
+        ()=>{
+
+            checkTabletNotification();
+
+        },
+
+        10000
+
+    );
+
+
+}
+
+
+//==================================================
+// 通知確認
+//==================================================
+
+async function checkTabletNotification(){
+
+
+    try{
+
+
+        const response =
+
+            await fetch(
+
+                API_URL +
+
+                "/api/tablet-notifications?last="
+
+                +
+
+                encodeURIComponent(
+
+                    lastNotificationOrderNo
+
+                )
+
+            );
+
+
+        const data =
+
+            await response.json();
+
+
+
+        if(
+
+            !data.success ||
+
+            !data.notifications ||
+
+            data.notifications.length === 0
+
+        ){
+
+            return;
+
+        }
+
+
+
+        data.notifications.forEach(
+
+            item=>{
+
+
+                showTabletNotification(item);
+
+
+                lastNotificationOrderNo =
+
+                    item.orderNo;
+
+
+            }
+
+        );
+
+
+
+    }catch(e){
+
+
+        console.error(
+
+            "通知取得エラー",
+
+            e
+
+        );
+
+
+    }
+
+
+}
+
+
+//==================================================
+// 通知表示
+//==================================================
+
+function showTabletNotification(item){
+
+
+    alert(
+
+        "🔔 新しい注文\n\n"
+
+        +
+
+        "注文番号："
+
+        +
+
+        item.orderNo
+
+        +
+
+        "\n"
+
+        +
+
+        item.product
+
+        +
+
+        " × "
+
+        +
+
+        item.qty
+
+    );
+
+
+}
 //==================================================
 // 予約一覧取得
 //==================================================
@@ -94,7 +256,9 @@ async function loadReservations(){
 
 
         alert(
+
             "予約取得エラー"
+
         );
 
 
@@ -116,7 +280,9 @@ function renderReservationList(){
     const target =
 
         document.getElementById(
+
             "reservationList"
+
         );
 
 
@@ -133,6 +299,7 @@ function renderReservationList(){
 
 
         target.innerHTML =
+
 
         `
 
@@ -225,13 +392,20 @@ function renderReservationList(){
 
 
 }
+
+
+
 //==================================================
 // 予約選択
 //==================================================
 
+
 function selectReservation(
+
     reservationNo
+
 ){
+
 
     const reservation =
 
@@ -244,18 +418,28 @@ function selectReservation(
         );
 
 
+
     if(!reservation){
 
+
         alert(
+
             "予約が見つかりません"
+
         );
 
+
         return;
+
 
     }
 
 
-    currentReservation = reservation;
+
+    currentReservation =
+
+        reservation;
+
 
 
     localStorage.setItem(
@@ -267,7 +451,9 @@ function selectReservation(
     );
 
 
+
     renderReservationList();
+
 
 
 }
@@ -277,6 +463,7 @@ function selectReservation(
 //==================================================
 // 商品取得
 //==================================================
+
 
 async function loadProducts(){
 
@@ -375,7 +562,9 @@ async function loadProducts(){
 
 
         alert(
+
             "商品取得エラー"
+
         );
 
 
@@ -389,6 +578,7 @@ async function loadProducts(){
 //==================================================
 // 商品表示
 //==================================================
+
 
 function renderProducts(){
 
@@ -426,11 +616,13 @@ function renderProducts(){
     products.forEach(product=>{
 
 
-        const qty = getCartQty(
+        const qty =
 
-            product.id
+            getCartQty(
 
-        );
+                product.id
+
+            );
 
 
 
@@ -549,6 +741,7 @@ function renderProducts(){
 
 
 }
+
 //==================================================
 // 数量変更
 //==================================================
@@ -988,6 +1181,9 @@ function clearCart(){
 
 
 }
+
+
+
 //==================================================
 // BBQ追加注文送信
 //==================================================
@@ -1190,6 +1386,7 @@ async function sendBbqOptionOrder(){
 
 
         renderProducts();
+
 
         renderCart();
 
