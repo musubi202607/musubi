@@ -15,12 +15,6 @@ const RESERVATION_KEY =
     "bbqCurrentReservation";
 
 
-//==================================================
-// タブレット通知
-//==================================================
-
-let lastNotificationOrderNo = "";
-
 
 //==================================================
 // 初期処理
@@ -46,206 +40,11 @@ document.addEventListener(
         renderCart();
 
 
-        startNotificationMonitor();
-
-
     }
 
 );
 
 
-//==================================================
-// 通知監視開始
-//==================================================
-
-function startNotificationMonitor(){
-
-
-    checkTabletNotification();
-
-
-    setInterval(
-
-        ()=>{
-
-            checkTabletNotification();
-
-        },
-
-        10000
-
-    );
-
-
-}
-
-
-//==================================================
-// 通知確認
-//==================================================
-
-async function checkTabletNotification(){
-
-
-    try{
-
-
-        const response =
-
-            await fetch(
-
-                API_URL +
-
-                "/api/tablet-notifications?last="
-
-                +
-
-                encodeURIComponent(
-
-                    lastNotificationOrderNo
-
-                )
-
-            );
-
-
-        const data =
-
-            await response.json();
-
-
-
-        if(
-
-            !data.success ||
-
-            !data.notifications ||
-
-            data.notifications.length === 0
-
-        ){
-
-            return;
-
-        }
-
-
-
-        data.notifications.forEach(
-
-            item=>{
-
-
-                showTabletNotification(item);
-
-
-                lastNotificationOrderNo =
-
-                    item.orderNo;
-
-
-            }
-
-        );
-
-
-
-    }catch(e){
-
-
-        console.error(
-
-            "通知取得エラー",
-
-            e
-
-        );
-
-
-    }
-
-
-}
-
-
-function showTabletNotification(item){
-
-
-    const box =
-        document.getElementById(
-            "tabletNotification"
-        );
-
-
-    const text =
-        document.getElementById(
-            "tabletNotificationText"
-        );
-
-
-    if(!box || !text){
-
-        return;
-
-    }
-
-
-    text.innerHTML =
-
-        "🔔 新しい注文<br><br>"
-
-        +
-
-        "注文番号："
-
-        +
-
-        item.orderNo
-
-        +
-
-        "<br>"
-
-        +
-
-        item.product
-
-        +
-
-        " × "
-
-        +
-
-        item.qty;
-
-
-
-    box.style.display =
-        "block";
-
-
-    // 音（後で追加可能）
-
-
-}
-
-function closeTabletNotification(){
-
-
-    const box =
-        document.getElementById(
-            "tabletNotification"
-        );
-
-
-    if(box){
-
-        box.style.display =
-            "none";
-
-    }
-
-}
 
 //==================================================
 // 予約一覧取得
@@ -612,9 +411,6 @@ async function loadProducts(){
 
 
 }
-
-
-
 //==================================================
 // 商品表示
 //==================================================
@@ -781,6 +577,8 @@ function renderProducts(){
 
 
 }
+
+
 
 //==================================================
 // 数量変更
@@ -995,9 +793,6 @@ function getCartQty(
 
 
 }
-
-
-
 //==================================================
 // カート表示
 //==================================================
@@ -1221,9 +1016,6 @@ function clearCart(){
 
 
 }
-
-
-
 //==================================================
 // BBQ追加注文送信
 //==================================================
