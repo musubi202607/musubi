@@ -1,8 +1,7 @@
 {
   "name": "むすび タブレット",
-  "short_name": "むすび",
+  "short_name": "タブレット",
   "start_url": "tablet.html",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
