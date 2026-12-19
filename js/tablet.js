@@ -168,16 +168,31 @@ async function checkTabletNotification(){
 }
 
 
-//==================================================
-// 通知表示
-//==================================================
-
 function showTabletNotification(item){
 
 
-    alert(
+    const box =
+        document.getElementById(
+            "tabletNotification"
+        );
 
-        "🔔 新しい注文\n\n"
+
+    const text =
+        document.getElementById(
+            "tabletNotificationText"
+        );
+
+
+    if(!box || !text){
+
+        return;
+
+    }
+
+
+    text.innerHTML =
+
+        "🔔 新しい注文<br><br>"
 
         +
 
@@ -189,7 +204,7 @@ function showTabletNotification(item){
 
         +
 
-        "\n"
+        "<br>"
 
         +
 
@@ -201,12 +216,37 @@ function showTabletNotification(item){
 
         +
 
-        item.qty
+        item.qty;
 
-    );
+
+
+    box.style.display =
+        "block";
+
+
+    // 音（後で追加可能）
 
 
 }
+
+function closeTabletNotification(){
+
+
+    const box =
+        document.getElementById(
+            "tabletNotification"
+        );
+
+
+    if(box){
+
+        box.style.display =
+            "none";
+
+    }
+
+}
+
 //==================================================
 // 予約一覧取得
 //==================================================
