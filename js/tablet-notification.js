@@ -12,6 +12,57 @@ let lastNotificationOrderNo = "";
 
 
 //==================================================
+// 初回設定
+//==================================================
+
+async function initializeNotification(){
+
+    try{
+
+        const response =
+
+            await fetch(
+
+                API_URL +
+
+                "/api/notify/latest"
+
+            );
+
+        const data =
+
+            await response.json();
+
+        if(
+
+            data.success &&
+
+            data.orderNo
+
+        ){
+
+            lastNotificationOrderNo =
+
+                data.orderNo;
+
+        }
+
+    }catch(error){
+
+        console.error(
+
+            "初期化エラー",
+
+            error
+
+        );
+
+    }
+
+}
+
+
+//==================================================
 // 初期化
 //==================================================
 
@@ -19,9 +70,9 @@ document.addEventListener(
 
     "DOMContentLoaded",
 
-    ()=>{
+    async()=>{
 
-        checkTabletNotification();
+        await initializeNotification();
 
         setInterval(
 
