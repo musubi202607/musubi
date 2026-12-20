@@ -33,19 +33,21 @@ async function initializeNotification(){
 
             await response.json();
 
-        if(
+if(
 
-            data.success &&
+    data.success &&
 
-            data.orderNo
+    data.latest &&
 
-        ){
+    data.latest.orderNo
 
-            lastNotificationOrderNo =
+){
 
-                data.orderNo;
+    lastNotificationOrderNo =
 
-        }
+        data.latest.orderNo;
+
+}
 
     }catch(error){
 
