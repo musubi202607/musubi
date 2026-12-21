@@ -8,7 +8,13 @@
 // 最後に通知した注文番号
 //==================================================
 
-let lastNotificationOrderNo = "";
+let lastNotificationOrderNo =
+
+    localStorage.getItem(
+
+        "lastNotificationOrderNo"
+
+    ) || "";
 
 
 
@@ -55,6 +61,16 @@ async function initializeNotification(){
                 data.latest.orderNo;
 
 
+
+            localStorage.setItem(
+
+                "lastNotificationOrderNo",
+
+                lastNotificationOrderNo
+
+            );
+
+
         }
 
 
@@ -89,13 +105,31 @@ document.addEventListener(
     async()=>{
 
 
+        // 起動直後は通知しない
+
+        await new Promise(
+
+            resolve =>
+
+                setTimeout(
+
+                    resolve,
+
+                    5000
+
+                )
+
+        );
+
+
+
+        // 現在位置を取得
+
         await initializeNotification();
 
 
 
-        checkTabletNotification();
-
-
+        // 監視開始
 
         setInterval(
 
@@ -176,13 +210,27 @@ async function checkTabletNotification(){
         data.notifications.forEach(item=>{
 
 
-            showTabletNotification(item);
-
-
+            // 先に通知済み保存
 
             lastNotificationOrderNo =
 
                 item.orderNo;
+
+
+
+            localStorage.setItem(
+
+                "lastNotificationOrderNo",
+
+                lastNotificationOrderNo
+
+            );
+
+
+
+            // 表示
+
+            showTabletNotification(item);
 
 
 
