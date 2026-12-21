@@ -39,9 +39,23 @@ async function initializeNotification(){
             );
 
 
+
+        if(!response.ok){
+
+            throw new Error(
+
+                "latest取得失敗"
+
+            );
+
+        }
+
+
+
         const data =
 
             await response.json();
+
 
 
 
@@ -71,7 +85,21 @@ async function initializeNotification(){
             );
 
 
+            return true;
+
+
         }
+
+
+        console.error(
+
+            "最新注文番号取得失敗"
+
+        );
+
+
+        return false;
+
 
 
     }catch(error){
@@ -86,9 +114,13 @@ async function initializeNotification(){
         );
 
 
+        return false;
+
+
     }
 
 }
+
 
 
 
@@ -105,7 +137,7 @@ document.addEventListener(
     async()=>{
 
 
-        // 起動直後は通知しない
+        // 起動直後は待機
 
         await new Promise(
 
@@ -123,9 +155,36 @@ document.addEventListener(
 
 
 
-        // 現在位置を取得
+        const initialized =
 
-        await initializeNotification();
+            await initializeNotification();
+
+
+
+
+        // 基準番号が取れない場合は監視しない
+
+        if(
+
+            !initialized ||
+
+            !lastNotificationOrderNo
+
+        ){
+
+
+            console.error(
+
+                "通知監視開始不可"
+
+            );
+
+
+            return;
+
+
+        }
+
 
 
 
@@ -138,6 +197,7 @@ document.addEventListener(
             10000
 
         );
+
 
 
     }
@@ -210,7 +270,7 @@ async function checkTabletNotification(){
         data.notifications.forEach(item=>{
 
 
-            // 先に通知済み保存
+            // 先に保存
 
             lastNotificationOrderNo =
 
@@ -227,8 +287,6 @@ async function checkTabletNotification(){
             );
 
 
-
-            // 表示
 
             showTabletNotification(item);
 
@@ -287,7 +345,13 @@ function showTabletNotification(item){
 
 
 
-    if(!box || !text){
+    if(
+
+        !box ||
+
+        !text
+
+    ){
 
         return;
 
@@ -331,7 +395,7 @@ function showTabletNotification(item){
 
 
 
-        "<b>受付時間</b><br>" +
+        "<b>受付日時</b><br>" +
 
         item.datetime +
 
@@ -367,18 +431,9 @@ function showTabletNotification(item){
 
 
 
-    //--------------------------------------------------
-    // 通知音
-    //--------------------------------------------------
-
     playNotificationSound();
 
 
-
-
-    //--------------------------------------------------
-    // 音声読み上げ
-    //--------------------------------------------------
 
     speakNotification(item);
 
@@ -459,81 +514,98 @@ function playNotificationSound(){
 
 
 
-    const audioContext =
+    try{
 
 
-        new (
+        const audioContext =
 
-            window.AudioContext ||
+            new (
 
-            window.webkitAudioContext
+                window.AudioContext ||
 
-        )();
+                window.webkitAudioContext
 
-
-
-
-    const oscillator =
-
-
-        audioContext.createOscillator();
+            )();
 
 
 
+        const oscillator =
 
-    const gain =
-
-
-        audioContext.createGain();
+            audioContext.createOscillator();
 
 
 
+        const gain =
 
-    oscillator.connect(gain);
-
-
-
-    gain.connect(
-
-        audioContext.destination
-
-    );
+            audioContext.createGain();
 
 
 
-
-
-    oscillator.type = "sine";
-
-
-
-    oscillator.frequency.value = 880;
+        oscillator.connect(gain);
 
 
 
-    gain.gain.value = 0.2;
+        gain.connect(
+
+            audioContext.destination
+
+        );
 
 
 
+        oscillator.type =
 
-    oscillator.start();
-
-
-
-
-    setTimeout(()=>{
-
-
-        oscillator.stop();
-
-
-        audioContext.close();
+            "sine";
 
 
 
-    },300);
+        oscillator.frequency.value =
+
+            880;
 
 
+
+        gain.gain.value =
+
+            0.2;
+
+
+
+        audioContext.resume();
+
+
+
+        oscillator.start();
+
+
+
+        setTimeout(()=>{
+
+
+            oscillator.stop();
+
+
+            audioContext.close();
+
+
+
+        },300);
+
+
+
+    }catch(e){
+
+
+        console.error(
+
+            "通知音エラー",
+
+            e
+
+        );
+
+
+    }
 
 }
 
@@ -569,7 +641,6 @@ function speakNotification(item){
         return;
 
     }
-
 
 
 
