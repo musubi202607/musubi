@@ -1242,3 +1242,79 @@ async function sendBbqOptionOrder(){
 
 
 }
+
+//==================================================
+// 通知設定
+//==================================================
+
+function openNotificationSetting(){
+
+    const sound =
+        localStorage.getItem(
+            "notificationSoundEnabled"
+        ) !== "false";
+
+
+    const voice =
+        localStorage.getItem(
+            "notificationVoiceEnabled"
+        ) === "true";
+
+
+    const result = confirm(
+
+        "現在設定\n\n" +
+
+        "🔊 チャイム："
+
+        +
+
+        (sound ? "ON" : "OFF")
+
+        +
+
+        "\n🗣 読み上げ："
+
+        +
+
+        (voice ? "ON" : "OFF")
+
+        +
+
+        "\n\n変更しますか？"
+
+    );
+
+
+    if(!result){
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+
+        "notificationSoundEnabled",
+
+        sound ? "false" : "true"
+
+    );
+
+
+    localStorage.setItem(
+
+        "notificationVoiceEnabled",
+
+        voice ? "false" : "true"
+
+    );
+
+
+    alert(
+
+        "設定を変更しました"
+
+    );
+
+}
