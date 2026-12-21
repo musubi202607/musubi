@@ -1244,103 +1244,137 @@ async function sendBbqOptionOrder(){
 }
 
 //==================================================
-// 通知設定
+// 通知設定表示
 //==================================================
 
 function openNotificationSetting(){
 
+    updateNotificationSettingView();
+
+    document.getElementById(
+
+        "notificationSetting"
+
+    ).style.display="block";
+
+}
+
+
+//==================================================
+// 通知設定閉じる
+//==================================================
+
+function closeNotificationSetting(){
+
+    document.getElementById(
+
+        "notificationSetting"
+
+    ).style.display="none";
+
+}
+
+
+//==================================================
+// 通知音切替
+//==================================================
+
+function toggleNotificationSound(){
+
+    const current =
+
+        localStorage.getItem(
+
+            "notificationSoundEnabled"
+
+        ) !== "false";
+
+
+    localStorage.setItem(
+
+        "notificationSoundEnabled",
+
+        (!current)
+
+    );
+
+
+    updateNotificationSettingView();
+
+}
+
+
+//==================================================
+// 読み上げ切替
+//==================================================
+
+function toggleNotificationVoice(){
+
+    const current =
+
+        localStorage.getItem(
+
+            "notificationVoiceEnabled"
+
+        ) === "true";
+
+
+    localStorage.setItem(
+
+        "notificationVoiceEnabled",
+
+        (!current)
+
+    );
+
+
+    updateNotificationSettingView();
+
+}
+
+
+//==================================================
+// 表示更新
+//==================================================
+
+function updateNotificationSettingView(){
+
 
     const sound =
+
         localStorage.getItem(
+
             "notificationSoundEnabled"
+
         ) !== "false";
 
 
     const voice =
+
         localStorage.getItem(
+
             "notificationVoiceEnabled"
+
         ) === "true";
 
 
 
-    const menu =
+    document.getElementById(
 
-        "通知設定\n\n" +
+        "soundToggle"
 
-        "1：通知音\n" +
+    ).textContent =
 
-        "2：音声読み上げ\n\n" +
-
-        "キャンセル：戻る";
+        sound ? "ON" : "OFF";
 
 
 
-    const choice =
+    document.getElementById(
 
-        prompt(
+        "voiceToggle"
 
-            menu,
+    ).textContent =
 
-            ""
-
-        );
-
-
-
-    if(choice === "1"){
-
-
-        localStorage.setItem(
-
-            "notificationSoundEnabled",
-
-            sound ? "false" : "true"
-
-        );
-
-
-        alert(
-
-            "通知音を" +
-
-            (sound ? "OFF" : "ON")
-
-            +
-
-            "にしました"
-
-        );
-
-
-    }
-
-
-
-    if(choice === "2"){
-
-
-        localStorage.setItem(
-
-            "notificationVoiceEnabled",
-
-            voice ? "false" : "true"
-
-        );
-
-
-        alert(
-
-            "音声読み上げを" +
-
-            (voice ? "OFF" : "ON")
-
-            +
-
-            "にしました"
-
-        );
-
-
-    }
+        voice ? "ON" : "OFF";
 
 }
