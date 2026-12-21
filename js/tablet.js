@@ -1249,6 +1249,7 @@ async function sendBbqOptionOrder(){
 
 function openNotificationSetting(){
 
+
     const sound =
         localStorage.getItem(
             "notificationSoundEnabled"
@@ -1261,60 +1262,85 @@ function openNotificationSetting(){
         ) === "true";
 
 
-    const result = confirm(
 
-        "現在設定\n\n" +
+    const menu =
 
-        "🔊 チャイム："
+        "通知設定\n\n" +
 
-        +
+        "1：通知音\n" +
 
-        (sound ? "ON" : "OFF")
+        "2：音声読み上げ\n\n" +
 
-        +
-
-        "\n🗣 読み上げ："
-
-        +
-
-        (voice ? "ON" : "OFF")
-
-        +
-
-        "\n\n変更しますか？"
-
-    );
+        "キャンセル：戻る";
 
 
-    if(!result){
 
-        return;
+    const choice =
+
+        prompt(
+
+            menu,
+
+            ""
+
+        );
+
+
+
+    if(choice === "1"){
+
+
+        localStorage.setItem(
+
+            "notificationSoundEnabled",
+
+            sound ? "false" : "true"
+
+        );
+
+
+        alert(
+
+            "通知音を" +
+
+            (sound ? "OFF" : "ON")
+
+            +
+
+            "にしました"
+
+        );
+
 
     }
 
 
-    localStorage.setItem(
 
-        "notificationSoundEnabled",
-
-        sound ? "false" : "true"
-
-    );
+    if(choice === "2"){
 
 
-    localStorage.setItem(
+        localStorage.setItem(
 
-        "notificationVoiceEnabled",
+            "notificationVoiceEnabled",
 
-        voice ? "false" : "true"
+            voice ? "false" : "true"
 
-    );
+        );
 
 
-    alert(
+        alert(
 
-        "設定を変更しました"
+            "音声読み上げを" +
 
-    );
+            (voice ? "OFF" : "ON")
+
+            +
+
+            "にしました"
+
+        );
+
+
+    }
 
 }
