@@ -18,6 +18,15 @@ let lastNotificationOrderNo =
 
 
 
+//==================================================
+// 監視タイマー
+//==================================================
+
+let notificationTimer = null;
+
+
+
+
 
 //==================================================
 // 初回設定
@@ -70,25 +79,50 @@ async function initializeNotification(){
         ){
 
 
-            lastNotificationOrderNo =
 
-                data.latest.orderNo;
+            // 保存済み番号がない時だけ設定
+
+            if(
+
+                !lastNotificationOrderNo
+
+            ){
+
+
+                lastNotificationOrderNo =
+
+                    data.latest.orderNo;
 
 
 
-            localStorage.setItem(
+                localStorage.setItem(
 
-                "lastNotificationOrderNo",
+                    "lastNotificationOrderNo",
+
+                    lastNotificationOrderNo
+
+                );
+
+
+            }
+
+
+
+            console.log(
+
+                "通知基準番号",
 
                 lastNotificationOrderNo
 
             );
 
 
+
             return true;
 
 
         }
+
 
 
         console.error(
@@ -162,8 +196,6 @@ document.addEventListener(
 
 
 
-        // 基準番号が取れない場合は監視しない
-
         if(
 
             !initialized ||
@@ -188,13 +220,32 @@ document.addEventListener(
 
 
 
-        // 監視開始
+        // 二重監視防止
 
-        setInterval(
+        if(notificationTimer){
 
-            checkTabletNotification,
+            return;
 
-            10000
+        }
+
+
+
+
+        notificationTimer =
+
+            setInterval(
+
+                checkTabletNotification,
+
+                10000
+
+            );
+
+
+
+        console.log(
+
+            "通知監視開始"
 
         );
 
@@ -269,8 +320,6 @@ async function checkTabletNotification(){
 
         data.notifications.forEach(item=>{
 
-
-            // 先に保存
 
             lastNotificationOrderNo =
 
