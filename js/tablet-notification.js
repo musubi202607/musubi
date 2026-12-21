@@ -7,9 +7,18 @@
 // 通知音設定
 //==================================================
 
-let notificationSoundEnabled = true;
+let notificationSoundEnabled =
 
-let notificationVoiceEnabled = false;
+    localStorage.getItem(
+        "notificationSoundEnabled"
+    ) !== "false";
+
+
+let notificationVoiceEnabled =
+
+    localStorage.getItem(
+        "notificationVoiceEnabled"
+    ) === "true";
 
 //==================================================
 // 最後に通知した注文番号
