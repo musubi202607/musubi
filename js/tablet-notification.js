@@ -3,28 +3,14 @@
 // tablet-notification.js
 //==================================================
 
-//==================================================
-// 通知音設定
-//==================================================
-
-let notificationSoundEnabled =
-
-    localStorage.getItem(
-        "notificationSoundEnabled"
-    ) !== "false";
-
-
-let notificationVoiceEnabled =
-
-    localStorage.getItem(
-        "notificationVoiceEnabled"
-    ) === "true";
 
 //==================================================
 // 最後に通知した注文番号
 //==================================================
 
 let lastNotificationOrderNo = "";
+
+
 
 
 //==================================================
@@ -34,6 +20,7 @@ let lastNotificationOrderNo = "";
 async function initializeNotification(){
 
     try{
+
 
         const response =
 
@@ -45,27 +32,34 @@ async function initializeNotification(){
 
             );
 
+
         const data =
 
             await response.json();
 
-if(
 
-    data.success &&
 
-    data.latest &&
+        if(
 
-    data.latest.orderNo
+            data.success &&
 
-){
+            data.latest &&
 
-    lastNotificationOrderNo =
+            data.latest.orderNo
 
-        data.latest.orderNo;
+        ){
 
-}
+
+            lastNotificationOrderNo =
+
+                data.latest.orderNo;
+
+
+        }
+
 
     }catch(error){
+
 
         console.error(
 
@@ -75,9 +69,13 @@ if(
 
         );
 
+
     }
 
 }
+
+
+
 
 
 //==================================================
@@ -90,7 +88,14 @@ document.addEventListener(
 
     async()=>{
 
+
         await initializeNotification();
+
+
+
+        checkTabletNotification();
+
+
 
         setInterval(
 
@@ -100,9 +105,15 @@ document.addEventListener(
 
         );
 
+
     }
 
 );
+
+
+
+
+
 
 
 //==================================================
@@ -111,7 +122,9 @@ document.addEventListener(
 
 async function checkTabletNotification(){
 
+
     try{
+
 
         const response =
 
@@ -129,9 +142,14 @@ async function checkTabletNotification(){
 
             );
 
+
+
         const data =
 
             await response.json();
+
+
+
 
         if(
 
@@ -151,17 +169,29 @@ async function checkTabletNotification(){
 
         }
 
+
+
+
+
         data.notifications.forEach(item=>{
 
+
             showTabletNotification(item);
+
+
 
             lastNotificationOrderNo =
 
                 item.orderNo;
 
+
+
         });
 
+
+
     }catch(error){
+
 
         console.error(
 
@@ -171,9 +201,15 @@ async function checkTabletNotification(){
 
         );
 
+
     }
 
 }
+
+
+
+
+
 
 
 //==================================================
@@ -181,6 +217,7 @@ async function checkTabletNotification(){
 //==================================================
 
 function showTabletNotification(item){
+
 
     const box =
 
@@ -190,6 +227,8 @@ function showTabletNotification(item){
 
         );
 
+
+
     const text =
 
         document.getElementById(
@@ -198,17 +237,26 @@ function showTabletNotification(item){
 
         );
 
+
+
     if(!box || !text){
 
         return;
 
     }
 
+
+
+
     let itemsHtml = "";
+
+
 
     item.items.forEach(product=>{
 
+
         itemsHtml +=
+
 
             "・" +
 
@@ -220,46 +268,81 @@ function showTabletNotification(item){
 
             "<br>";
 
+
+
     });
+
+
+
+
 
     text.innerHTML =
 
+
         "🔔 新しい注文<br><br>" +
+
+
 
         "<b>受付時間</b><br>" +
 
         item.datetime +
 
+
+
         "<br><br>" +
+
+
 
         "<b>注文番号</b><br>" +
 
         item.orderNo +
 
+
+
         "<br><br>" +
+
+
 
         "<b>注文内容</b><br>" +
 
         itemsHtml;
 
+
+
+
+
     box.style.display =
 
         "block";
 
-//--------------------------------------------------
-// 通知音
-//--------------------------------------------------
-
-playNotificationSound();
 
 
-//--------------------------------------------------
-// 音声読み上げ
-//--------------------------------------------------
 
-speakNotification(item);
+
+    //--------------------------------------------------
+    // 通知音
+    //--------------------------------------------------
+
+    playNotificationSound();
+
+
+
+
+    //--------------------------------------------------
+    // 音声読み上げ
+    //--------------------------------------------------
+
+    speakNotification(item);
+
+
 
 }
+
+
+
+
+
+
 
 
 //==================================================
@@ -267,6 +350,7 @@ speakNotification(item);
 //==================================================
 
 function closeTabletNotification(){
+
 
     const box =
 
@@ -276,15 +360,27 @@ function closeTabletNotification(){
 
         );
 
+
+
     if(box){
+
 
         box.style.display =
 
             "none";
 
+
     }
 
+
 }
+
+
+
+
+
+
+
 
 //==================================================
 // 通知音
@@ -292,32 +388,62 @@ function closeTabletNotification(){
 
 function playNotificationSound(){
 
-    if(!notificationSoundEnabled){
+
+
+    const enabled =
+
+
+        localStorage.getItem(
+
+            "notificationSoundEnabled"
+
+        ) !== "false";
+
+
+
+
+    if(!enabled){
 
         return;
 
     }
 
 
+
+
     const audioContext =
 
+
         new (
+
             window.AudioContext ||
+
             window.webkitAudioContext
+
         )();
+
+
 
 
     const oscillator =
 
+
         audioContext.createOscillator();
+
+
 
 
     const gain =
 
+
         audioContext.createGain();
 
 
+
+
     oscillator.connect(gain);
+
+
 
     gain.connect(
 
@@ -326,26 +452,49 @@ function playNotificationSound(){
     );
 
 
+
+
+
     oscillator.type = "sine";
 
+
+
     oscillator.frequency.value = 880;
+
 
 
     gain.gain.value = 0.2;
 
 
+
+
     oscillator.start();
+
+
 
 
     setTimeout(()=>{
 
+
         oscillator.stop();
+
 
         audioContext.close();
 
+
+
     },300);
 
+
+
 }
+
+
+
+
+
+
+
 
 //==================================================
 // 音声読み上げ
@@ -353,14 +502,32 @@ function playNotificationSound(){
 
 function speakNotification(item){
 
-    if(!notificationVoiceEnabled){
+
+
+    const enabled =
+
+
+        localStorage.getItem(
+
+            "notificationVoiceEnabled"
+
+        ) === "true";
+
+
+
+
+    if(!enabled){
 
         return;
 
     }
 
 
+
+
+
     const speech =
+
 
         new SpeechSynthesisUtterance(
 
@@ -369,9 +536,31 @@ function speakNotification(item){
         );
 
 
-    speech.lang = "ja-JP";
 
-    speech.rate = 1.0;
+
+    speech.lang =
+
+        "ja-JP";
+
+
+
+    speech.rate =
+
+        1.0;
+
+
+
+    speech.pitch =
+
+        1.0;
+
+
+
+    speech.volume =
+
+        1.0;
+
+
 
 
     speechSynthesis.speak(
@@ -379,5 +568,6 @@ function speakNotification(item){
         speech
 
     );
+
 
 }
