@@ -3,6 +3,13 @@
 // tablet-notification.js
 //==================================================
 
+//==================================================
+// 通知音設定
+//==================================================
+
+let notificationSoundEnabled = true;
+
+let notificationVoiceEnabled = false;
 
 //==================================================
 // 最後に通知した注文番号
@@ -188,25 +195,60 @@ function showTabletNotification(item){
 
     }
 
+    let itemsHtml = "";
+
+    item.items.forEach(product=>{
+
+        itemsHtml +=
+
+            "・" +
+
+            product.name +
+
+            " × " +
+
+            product.qty +
+
+            "<br>";
+
+    });
+
     text.innerHTML =
 
         "🔔 新しい注文<br><br>" +
 
-        "注文番号：" +
+        "<b>受付時間</b><br>" +
+
+        item.datetime +
+
+        "<br><br>" +
+
+        "<b>注文番号</b><br>" +
 
         item.orderNo +
 
         "<br><br>" +
 
-        item.product +
+        "<b>注文内容</b><br>" +
 
-        " × " +
-
-        item.qty;
+        itemsHtml;
 
     box.style.display =
 
         "block";
+
+//--------------------------------------------------
+// 通知音
+//--------------------------------------------------
+
+playNotificationSound();
+
+
+//--------------------------------------------------
+// 音声読み上げ
+//--------------------------------------------------
+
+speakNotification(item);
 
 }
 
@@ -232,5 +274,101 @@ function closeTabletNotification(){
             "none";
 
     }
+
+}
+
+//==================================================
+// 通知音
+//==================================================
+
+function playNotificationSound(){
+
+    if(!notificationSoundEnabled){
+
+        return;
+
+    }
+
+
+    const audioContext =
+
+        new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+
+    const oscillator =
+
+        audioContext.createOscillator();
+
+
+    const gain =
+
+        audioContext.createGain();
+
+
+    oscillator.connect(gain);
+
+    gain.connect(
+
+        audioContext.destination
+
+    );
+
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value = 880;
+
+
+    gain.gain.value = 0.2;
+
+
+    oscillator.start();
+
+
+    setTimeout(()=>{
+
+        oscillator.stop();
+
+        audioContext.close();
+
+    },300);
+
+}
+
+//==================================================
+// 音声読み上げ
+//==================================================
+
+function speakNotification(item){
+
+    if(!notificationVoiceEnabled){
+
+        return;
+
+    }
+
+
+    const speech =
+
+        new SpeechSynthesisUtterance(
+
+            "新しい注文が入りました"
+
+        );
+
+
+    speech.lang = "ja-JP";
+
+    speech.rate = 1.0;
+
+
+    speechSynthesis.speak(
+
+        speech
+
+    );
 
 }
